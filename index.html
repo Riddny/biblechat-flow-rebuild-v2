@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — Bible Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  /* ---- Bible Chat, extracted from their current iOS onboarding and paywall ---- */
+  --bc-bg1:#F8F6F1; --bc-bg2:#EEEFE8; --bc-bg3:#E1E7DF;
+  --bc-card:#F7F6F0; --bc-card2:#FDFCF7; --bc-line:#E3E3DB; --bc-ring:#CBCCC4;
+  --bc-ink:#2E302B; --bc-txt:#4A4E44; --bc-muted:#878B80;
+  --bc-cta:#4A5440; --bc-cta-ink:#FFFFFF; --bc-dis:#B3B8AF; --bc-dis-ink:#3E4437;
+  --bc-sel:#E9E9E2; --bc-selb:#5C6352; --bc-icon:#6A7262;
+  --bc-track:#BEC2B8; --bc-star:#F4B63F; --bc-gold:#E8A04A;
+  --r-ctl:28px; --r-card:18px; --r-media:16px;
+  /* ---- the report shell, in Bible Chat's own palette ---- */
+  --bg:#F6F5EF; --bg2:#FFFFFF; --surf:#FFFFFF;
+  --hair:rgba(46,48,43,.10); --hair2:rgba(46,48,43,.18);
+  --ink:#2E302B; --ink2:#575B52; --ink3:#8A8E84;
+  --accent:#4A5440; --accent-lift:#4A5440;
+  --panel:#FFFFFF; --panel-ink:#22241F; --panel-muted:#6D7167; --panel-line:#E8E8E1;
+  --accent-ink:#4A5440;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(246,245,239,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand .mk{width:26px;height:26px;flex:none;display:block;border-radius:6.5px;overflow:hidden}
+.nav-brand .mk img{width:100%;height:100%;display:block;transform:scale(1.04)}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:700}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:#fff;box-shadow:0 1px 4px rgba(46,48,43,.08)}
+@media(max-width:640px){.nav-brand span{display:none}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(250,214,150,.55),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 50% at 8% 20%,rgba(214,224,208,.85),transparent 70%),
+   radial-gradient(38% 45% at 92% 18%,rgba(226,232,220,.9),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-family:'Noto Serif',Georgia,serif;font-size:76px;line-height:.98;font-weight:500;letter-spacing:-.035em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:50px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.012em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:600}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:rgba(74,84,64,.14);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:var(--accent);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-family:'Noto Serif',Georgia,serif;font-size:36px;line-height:1.18;font-weight:500;letter-spacing:-.025em;margin:0 0 20px;max-width:700px}
+@media(max-width:820px){.sec h2{font-size:28px}.sec{padding:64px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.008em}
+.sec p.body b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--hair);box-shadow:0 2px 10px rgba(46,48,43,.04);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:rgba(255,255,255,.7)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-family:'Noto Serif',Georgia,serif;font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:18px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--accent-lift);white-space:nowrap}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:600;color:var(--accent-lift)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--surf);border:1px solid var(--hair);border-radius:28px;box-shadow:0 2px 10px rgba(46,48,43,.04);padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--accent-lift)}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;margin-top:52px;align-items:center;gap:22px;flex-wrap:wrap}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.2)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #D6D8CF,0 34px 70px -22px rgba(46,48,43,.35)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--bc-bg1);color-scheme:only light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:700 15px/1 'Open Sans',sans-serif;color:#111;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:#111;z-index:56;pointer-events:none;transition:background .3s}
+.homebar.light{background:rgba(255,255,255,.9)}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--bc-bg1)}
+
+/* ============ phone screens — Bible Chat's system, all prefixed scr-/bc- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--bc-ink);
+  background:linear-gradient(180deg,var(--bc-bg1) 0%,var(--bc-bg2) 58%,var(--bc-bg3) 100%);
+  font-family:'Open Sans',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:58px 22px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 22px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-body.dock{display:flex;flex-direction:column}
+.scr-foot{flex:none;padding:12px 22px 30px;position:relative;z-index:2}
+
+.bc-prog{height:6px;border-radius:3px;background:var(--bc-track);overflow:hidden}
+.bc-prog i{display:block;height:100%;background:var(--bc-cta);border-radius:3px;transition:width .4s cubic-bezier(.32,.72,0,1)}
+.bc-h{font-family:'Noto Serif',Georgia,serif;font-size:26px;line-height:1.24;font-weight:600;letter-spacing:-.005em;margin:30px 0 0;color:var(--bc-ink);text-align:center}
+.bc-h b{font-weight:700}
+.bc-sub{font-size:14px;line-height:1.5;color:var(--bc-muted);margin:10px 0 0;text-align:center}
+.bc-multi{font-size:12.5px;font-weight:700;color:var(--bc-cta);text-align:center;margin-top:14px}
+.bc-verse{font-family:'Noto Serif',Georgia,serif;font-size:14.5px;font-weight:600;color:var(--bc-cta);text-align:center;margin-top:22px}
+.bc-verse small{display:block;font-family:'Open Sans',sans-serif;font-size:11.5px;font-weight:400;color:var(--bc-muted);margin-top:2px}
+
+.bc-btn{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:54px;border-radius:var(--r-ctl);background:var(--bc-cta);color:var(--bc-cta-ink);
+  font:500 17px/1 'Open Sans',sans-serif;transition:filter .15s,background .2s,color .2s}
+.bc-btn:hover{filter:brightness(1.15)}
+.bc-btn[disabled]{background:var(--bc-dis);color:var(--bc-dis-ink);cursor:default;filter:none}
+.bc-btn .chev{position:absolute;right:22px;top:50%;width:18px;height:18px;margin-top:-9px}
+
+/* answer cards — theirs: cream, hairline, radio on the right */
+.bc-opts{display:flex;flex-direction:column;gap:11px;margin-top:22px;padding-bottom:8px}
+.bc-opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 16px 10px 18px;border-radius:var(--r-card);
+  background:var(--bc-card);border:1.5px solid var(--bc-line);box-shadow:0 2px 8px rgba(46,48,43,.04);
+  font:400 15px/1.3 -apple-system,'Helvetica Neue','Open Sans',sans-serif;color:var(--bc-txt);text-align:left;transition:.15s}
+.bc-opt .ic{width:24px;height:24px;flex:none;color:var(--bc-icon);display:grid;place-items:center}
+.bc-opt .ic svg{width:22px;height:22px}
+.bc-opt .lb{flex:1;min-width:0}
+.bc-opt .rd{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--bc-ring);display:grid;place-items:center;transition:.15s}
+.bc-opt .rd svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.bc-opt.on{border-color:var(--bc-selb);background:var(--bc-sel)}
+.bc-opt.on .rd{background:var(--bc-cta);border-color:var(--bc-cta)}
+.bc-opt.on .rd svg{opacity:1}
+
+/* loader */
+.bc-orb{width:120px;height:120px;margin:0 auto;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.bc-lh{font-family:'Noto Serif',Georgia,serif;font-size:24px;font-weight:600;text-align:center;margin:6px 0 24px;color:var(--bc-ink)}
+.bc-bar .r{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--bc-txt);margin-bottom:9px}
+.bc-bar .r b{font-weight:700;color:var(--bc-ink);font-size:13px}
+.bc-bar .r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-bar .t{height:5px;border-radius:3px;background:var(--bc-track);overflow:hidden}
+.bc-bar .t i{display:block;height:100%;width:0;background:var(--bc-cta);transition:width .6s ease}
+.bc-echo{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.bc-echo div{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.35;color:var(--bc-txt);opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.bc-echo div.on{opacity:1;transform:none}
+.bc-echo .c{width:18px;height:18px;flex:none;border-radius:50%;background:var(--bc-cta);display:grid;place-items:center}
+.bc-echo .c svg{width:10px;height:10px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bc-echo b{color:var(--bc-ink);font-weight:600}
+.bc-yn{background:var(--bc-card2);border-radius:22px;border:1px solid var(--bc-line);box-shadow:0 6px 24px rgba(46,48,43,.08);padding:16px 16px 16px;text-align:center;
+  transition:opacity .25s,transform .25s;margin-top:22px}
+.bc-yn.off{opacity:0;transform:scale(.97);pointer-events:none}
+.bc-yn small{display:block;font-size:13px;color:var(--bc-muted)}
+.bc-yn p{font-size:15px;line-height:1.4;font-weight:700;color:var(--bc-txt);margin:12px 6px 14px}
+.bc-yn .b{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bc-yn button{height:48px;border-radius:24px;font:500 16px/1 'Open Sans',sans-serif}
+.bc-no{border:1.5px solid var(--bc-line) !important;color:var(--bc-txt);background:var(--bc-card2)}
+.bc-yes{background:#6B7461;color:#fff}
+
+/* plan */
+.bc-pt{font-family:'Noto Serif',Georgia,serif;font-size:26px;line-height:1.22;font-weight:600;text-align:center;margin:0 4px;color:var(--bc-ink)}
+.bc-ps{font-size:13.5px;line-height:1.5;color:var(--bc-muted);text-align:center;margin:10px 4px 0}
+.bc-pill{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px;background:var(--bc-card2);border:1px solid var(--bc-line);border-radius:20px;height:46px;
+  font:500 14px/1 'Open Sans',sans-serif;color:var(--bc-txt)}
+.bc-pill i{width:1px;height:20px;background:var(--bc-ring)}
+.bc-pill svg{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+.bc-built{background:var(--bc-card2);border:1px solid var(--bc-line);border-radius:20px;padding:4px 16px;margin-top:12px}
+.bc-built .k{font:700 10.5px/1 'Open Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-cta);padding:12px 0 4px}
+.bc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--bc-line);font-size:12.5px;color:var(--bc-muted)}
+.bc-row:first-of-type{border-top:none}
+.bc-row b{color:var(--bc-ink);font-weight:600;text-align:right;min-width:0}
+.bc-days{position:relative;margin-top:12px;padding-bottom:6px}
+.bc-day{display:flex;gap:12px;align-items:center;background:var(--bc-card2);border:1px solid var(--bc-line);border-radius:20px;padding:10px 12px;margin-top:10px;width:92%}
+.bc-day.r{margin-left:8%;flex-direction:row-reverse}
+.bc-day img{width:54px;height:54px;flex:none;border-radius:12px;object-fit:cover}
+.bc-day small{display:block;font:700 10px/1 'Open Sans',sans-serif;letter-spacing:.12em;color:var(--bc-txt)}
+.bc-day b{display:block;font-size:14px;font-weight:600;color:var(--bc-ink);margin:4px 0 2px}
+.bc-day span{display:block;font-size:11.5px;line-height:1.4;color:var(--bc-muted)}
+.bc-art{width:132px;height:132px;border-radius:var(--r-media);overflow:hidden;margin:14px auto 0;box-shadow:0 6px 22px rgba(46,48,43,.12)}
+.bc-art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* paywall */
+.bc-x{position:absolute;left:14px;top:48px;z-index:5;width:36px;height:36px;display:grid;place-items:center;color:#8E9089}
+.bc-x svg{width:20px;height:20px}
+.bc-hero{position:relative;height:84px;margin:0 -22px}
+.bc-sun{position:absolute;left:50%;top:-14px;width:150px;height:150px;margin-left:-38px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,221,140,.85),rgba(255,233,170,.4) 58%,rgba(255,233,170,0))}
+.bc-cloud{position:absolute;height:20px;border-radius:14px;background:#fff;opacity:.85;box-shadow:0 4px 14px rgba(160,160,140,.14)}
+.bc-cloud::before{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;left:22%;top:-12px}
+.bc-cloud::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;left:52%;top:-7px}
+.bc-parr{position:absolute;left:50%;top:6px;width:70px;height:70px;margin-left:-35px;border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(120,110,60,.22);border:3px solid #fff}
+.bc-parr img{width:100%;height:100%;object-fit:cover;display:block}
+.bc-proofrow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:12.5px;font-weight:500;color:var(--bc-txt);margin-top:4px}
+.bc-proofrow span{display:inline-flex;align-items:center;gap:5px}
+.bc-proofrow b{font-weight:700}
+.bc-proofrow svg{width:13px;height:13px}
+.bc-payh{font-family:'Noto Serif',Georgia,serif;font-size:22px;line-height:1.2;font-weight:500;color:var(--bc-ink);text-align:center;margin-top:8px}
+.bc-feat{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.bc-f{display:flex;gap:12px;align-items:center;font-size:12.5px;line-height:1.32;color:var(--bc-txt)}
+.bc-f .c{width:22px;height:22px;flex:none;border-radius:50%;background:var(--bc-cta);display:grid;place-items:center}
+.bc-f .c svg{width:11px;height:11px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bc-rev{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:var(--bc-card2);border:1px solid var(--bc-line);border-radius:16px;padding:8px 12px}
+.bc-rev .av{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 13px/1 'Open Sans',sans-serif}
+.bc-rev .st{color:var(--bc-cta);font-size:10px;letter-spacing:1px}
+.bc-rev b{font-size:12px;color:var(--bc-ink);font-weight:600;margin-right:6px}
+.bc-rev p{font-size:11.5px;line-height:1.4;color:var(--bc-txt);margin-top:2px}
+.bc-tog{display:flex;align-items:center;justify-content:space-between;margin-top:10px;height:48px;border-radius:22px;border:1.5px solid var(--bc-line);padding:0 12px 0 16px;
+  font-size:14px;color:var(--bc-txt);width:100%;background:var(--bc-card2);transition:.2s}
+.bc-sw{width:56px;height:30px;border-radius:15px;background:#C9C9C4;position:relative;transition:.2s;flex:none}
+.bc-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.bc-tog.on{border-color:#D1D6CC}
+.bc-tog.on .bc-sw{background:var(--bc-cta)}
+.bc-tog.on .bc-sw i{left:29px;width:24px}
+.bc-plans{display:flex;flex-direction:column;gap:9px;margin-top:9px;padding-bottom:4px}
+.bc-plan{position:relative;width:100%;text-align:left;border-radius:22px;border:1.5px solid var(--bc-line);background:var(--bc-card2);padding:8px 16px}
+.bc-plan.on{border:2px solid var(--bc-selb);background:var(--bc-sel)}
+.bc-plan .t{display:block;font-size:15px;font-weight:700;color:var(--bc-ink)}
+.bc-plan .s{display:block;font-size:13px;color:var(--bc-txt);margin-top:2px}
+.bc-cancel{font-size:13.5px;line-height:1.4;font-weight:700;color:var(--bc-txt);text-align:center;margin:0 0 10px;min-height:19px}
+.bc-legal{display:flex;justify-content:center;gap:14px;margin-top:9px}
+.bc-legal a{font-size:11px;color:var(--bc-txt);text-decoration:none;font-weight:500}
+.scr--pay .scr-top{padding-top:54px}
+.scr--pay .scr-foot{padding-top:6px;padding-bottom:20px}
+
+/* offer — comparison-led, monthly, no trial */
+.bc-oe{font:700 10.5px/1 'Open Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bc-cta);margin-top:28px;text-align:center}
+.bc-oh{font-family:'Noto Serif',Georgia,serif;font-size:27px;line-height:1.2;font-weight:600;color:var(--bc-ink);margin-top:10px;text-align:center}
+.bc-os{font-size:13.5px;line-height:1.5;color:var(--bc-muted);margin-top:8px;text-align:center}
+.bc-tbl{margin-top:18px;background:var(--bc-card2);border:1px solid var(--bc-line);border-radius:20px;padding:4px 14px 6px}
+.bc-tr{display:grid;grid-template-columns:1fr 58px 66px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--bc-line);font-size:12.5px;line-height:1.35;color:var(--bc-txt)}
+.bc-tr:first-child{border-top:none;font:700 10.5px/1 'Open Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--bc-muted);padding:10px 0 8px}
+.bc-tr span:nth-child(n+2){text-align:center}
+.bc-tr .y{color:var(--bc-ink);font-weight:700}
+.bc-tr .ck{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bc-cta)}
+.bc-tr .ck svg{width:10px;height:10px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bc-tr .dash{color:var(--bc-ring)}
+.bc-cmp{display:flex;flex-direction:column;gap:9px;margin-top:14px;padding-bottom:6px}
+.bc-cmp .bc-plan{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:default}
+.bc-cmp .r{text-align:right;font-size:12px;color:var(--bc-muted)}
+.bc-cmp .r b{display:block;font-size:15px;color:var(--bc-ink)}
+.bc-less{display:inline-block;background:var(--bc-cta);color:#fff;border-radius:8px;padding:3px 7px;font:700 10px/1 'Open Sans',sans-serif;margin-top:4px}
+
+/* after purchase — their trial-reminder card and their notification copy */
+.bc-rem{width:250px;margin:4px auto 0;display:block;-webkit-mask-image:radial-gradient(farthest-side,#000 80%,transparent);mask-image:radial-gradient(farthest-side,#000 80%,transparent)}
+.bc-ah{font-family:'Noto Serif',Georgia,serif;font-size:25px;line-height:1.24;font-weight:600;text-align:center;color:var(--bc-ink);margin-top:6px}
+.bc-as{font-size:13.5px;line-height:1.5;color:var(--bc-muted);text-align:center;margin-top:8px}
+.bc-why{font-family:'Noto Serif',Georgia,serif;font-size:15px;line-height:1.45;color:var(--bc-ink);text-align:center;margin:14px 6px 14px}
+.bc-why b{font-weight:700}
+.bc-alert{width:268px;margin:0 auto;border-radius:22px;background:var(--bc-card2);border:1px solid var(--bc-line);box-shadow:0 10px 30px rgba(46,48,43,.1);overflow:hidden;text-align:center}
+.bc-alert b{display:block;font-size:15px;line-height:1.3;color:var(--bc-ink);padding:16px 16px 0;font-weight:600}
+.bc-alert p{font-size:11.5px;line-height:1.4;color:var(--bc-txt);padding:6px 16px 14px}
+.bc-alert .ab{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bc-line)}
+.bc-alert .ab button{height:44px;font-size:15px;color:var(--bc-muted)}
+.bc-alert .ab button+button{border-left:1px solid var(--bc-line);font-weight:600;color:var(--bc-ink)}
+.bc-alert.done .ab button{opacity:.35}
+.bc-ok{font-size:12.5px;color:var(--bc-txt);text-align:center;margin-top:10px;min-height:17px}
+
+/* dark mode — an approximation: no dark frames were supplied */
+.phone-in.dark{--bc-bg1:#1A1C18;--bc-bg2:#1C1F1A;--bc-bg3:#20251F;--bc-card:#262923;--bc-card2:#2A2D27;--bc-line:#383C34;--bc-ring:#5A5F55;
+  --bc-ink:#EEEFE8;--bc-txt:#C6C9BF;--bc-muted:#93978C;--bc-cta:#C8D0B6;--bc-cta-ink:#1E211B;--bc-dis:#3A3E36;--bc-dis-ink:#8E9288;
+  --bc-sel:#33382E;--bc-selb:#AEB79C;--bc-icon:#AEB3A6;--bc-track:#3A3E36;background:var(--bc-bg1)}
+.phone-in.dark .screenwrap{background:var(--bc-bg1)}
+.phone-in.dark .bc-opt,.phone-in.dark .bc-yn,.phone-in.dark .bc-alert{box-shadow:none}
+.phone-in.dark .bc-opt .rd svg,.phone-in.dark .bc-echo .c svg,.phone-in.dark .bc-f .c svg,.phone-in.dark .bc-tr .ck svg{stroke:#1E211B}
+.phone-in.dark .bc-yes{background:#8D9682;color:#1E211B}
+.phone-in.dark .bc-sw{background:#4A4E45}
+.phone-in.dark .bc-tog.on .bc-sw i{background:#1E211B}
+.phone-in.dark .bc-less{color:#1E211B}
+.phone-in.dark .bc-x{color:#8E9288}
+.phone-in.dark .bc-sun{background:radial-gradient(closest-side,rgba(255,214,120,.32),rgba(255,214,120,.1) 58%,rgba(255,214,120,0))}
+.phone-in.dark .bc-cloud,.phone-in.dark .bc-cloud::before,.phone-in.dark .bc-cloud::after{background:#2C3029;box-shadow:none}
+.phone-in.dark .bc-parr{border-color:#2C3029}
+.phone-in.dark .bc-orb{mix-blend-mode:screen}
+.phone-in.dark .bc-rem{filter:invert(.9) hue-rotate(180deg) brightness(1.05)}
+
+/* prototype toolbar, walkthrough, QR */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:#fff;border:1px solid #E1E2DA;border-radius:20px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Open Sans',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:var(--ink);color:#fff}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Open Sans',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(46,48,43,.07)}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:#EEEFE8}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Open Sans',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid #E1E2DA;flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(46,48,43,.26);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(46,48,43,.4)}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:123px;height:123px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+.cta-row .qr{order:2}
+/* on a phone: the prototype is the screen */
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:640px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:18px}
+  #view-proto .scr-foot{padding-bottom:18px}
+  #view-proto .scr--pay .scr-top{padding-top:12px}
+  #view-proto .bc-x{top:8px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;box-shadow:0 2px 12px rgba(46,48,43,.06);transition:.16s}
+.ghostbtn:hover{box-shadow:0 4px 18px rgba(46,48,43,.1)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid #E1E2DA;background:#fff;
+  font:600 12px/1 'Open Sans',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#C9CBC0}
+.chip.offer{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-family:'Noto Serif',Georgia,serif;font-size:23px;line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:8px 0 0;color:var(--panel-ink)}
+.pn-hyp{font-size:15px;line-height:1.62;color:#353831;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:31px;font-weight:700;letter-spacing:-.035em;color:var(--accent-ink);margin-top:7px;line-height:1}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#353831;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <span class="mk"><img src="img/icon.png" alt="Bible Chat"></span>
+      <b>Growth Audit</b><span>· Bible Chat</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <!-- month + year = the day you build, not this file --><div class="eyebrow">Growth Audit · December 2026</div>
+    <h1>Bible Chat</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your live iOS flow and your App Store listing</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We went through your new onboarding the way a new user does, then rebuilt the parts we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we see what moves conversion and ARPU across the whole market, not just inside one app. We applied that to Bible Chat. We went through the first-run flow from the reviews screen to the paywall and read your App Store listing and its in-app purchase list. Then we looked for things you already have but don't show at the right moment.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen in the prototype is yours: the serif questions on the cream-to-sage wash, the cream answer cards with the radio on the right, the olive progress bar, the glowing orb on your loader, your plan timeline, your trial toggle and your olive Continue button. Only the order changed, plus a few things you already own that don't appear at the right moment.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="offer">
+        <span class="no">01</span>
+        <span>
+          <h3>Give a second chance when they say no</h3>
+          <p>Your paywall offers two things: a 7-day trial at $4.99 a week, or a year. Your store also sells Premium Monthly at $12.99 with no trial. Show it when someone closes the paywall, next to what $4.99 a week adds up to over a month.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">02</span>
+        <span>
+          <h3>Name their plan on the paywall</h3>
+          <p>Three screens before the price, they see “Clear Steps Into Scripture”, 7 sessions under 5 minutes a day, with Day 1 to Day 3 laid out. Then the paywall says “biblical support for what you're carrying right now”. Put the plan's name in that headline and its Day 1 picture in the sun.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="after">
+        <span class="no">03</span>
+        <span>
+          <h3>Ask for notifications after they start</h3>
+          <p>The notification prompt is the second screen, before a single question. Later the flow promises “On day 5, we'll check in.” That promise only matters once someone has a trial, so it's the best reason to ask, right after purchase.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="loader">
+        <span class="no">04</span>
+        <span>
+          <h3>Read their answers back while it builds</h3>
+          <p>The loader says “Analyzing your answers” with one bar, “Taking in every word”. Show the answers on it: why they came, their tradition and Bible, and how they want to start. Then list them again under the plan.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">05</span>
+        <span>
+          <h3>Put one of your reviews next to the price</h3>
+          <p>“40 million and counting” and three real reviews open the flow, before anyone has answered a question. The paywall shows 4.9 stars and 40M+ but no review. One line from Faith, “it made me a daily schedule”, fits right above the plans.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Together, these five change three moments in the same flow: what the paywall says, when you ask for things, and what happens when someone says no.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+30%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg?v=1" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for Bible Chat. Every price, rating, quote and feature line here and in the prototype comes from Bible Chat's own App Store listing, its in-app purchase list and its in-app screens.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segLang"><button data-lang="en" class="on">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button></div>
+      <div class="seg" id="segTheme"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- SOMETHING BROUGHT YOU HERE -->
+<section class="scr" data-id="brought">
+  <div class="scr-top">
+    <div class="bc-prog"><i style="width:9%"></i></div>
+    <h2 class="bc-h" data-t="br.h"></h2>
+    <p class="bc-verse"><span data-t="br.v"></span><small data-t="br.vr"></small></p>
+  </div>
+  <div class="scr-body"><div class="bc-opts" id="brList"></div></div>
+  <div class="scr-foot"><button class="bc-btn" data-go="change" data-need="brought"><span data-t="cont"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- IF YOU COULD CHANGE ONE THING -->
+<section class="scr" data-id="change">
+  <div class="scr-top">
+    <div class="bc-prog"><i style="width:18%"></i></div>
+    <h2 class="bc-h" data-t="ch.h"></h2>
+  </div>
+  <div class="scr-body"><div class="bc-opts" id="chList"></div></div>
+  <div class="scr-foot"><button class="bc-btn" data-go="denom" data-need="change"><span data-t="cont"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- DENOMINATION -->
+<section class="scr" data-id="denom">
+  <div class="scr-top">
+    <div class="bc-prog"><i style="width:36%"></i></div>
+    <h2 class="bc-h" id="denH"></h2>
+  </div>
+  <div class="scr-body"><div class="bc-opts" id="denList"></div></div>
+  <div class="scr-foot"><button class="bc-btn" data-go="version" data-need="denom"><span data-t="cont"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- BIBLE VERSION -->
+<section class="scr" data-id="version">
+  <div class="scr-top">
+    <div class="bc-prog"><i style="width:45%"></i></div>
+    <h2 class="bc-h" data-t="ver.h"></h2>
+  </div>
+  <div class="scr-body"><div class="bc-opts" id="verList"></div></div>
+  <div class="scr-foot"><button class="bc-btn" data-go="start" data-need="version"><span data-t="cont"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- HOW SHOULD WE START -->
+<section class="scr" data-id="start">
+  <div class="scr-top">
+    <div class="bc-prog"><i style="width:82%"></i></div>
+    <h2 class="bc-h" data-t="st.h"></h2>
+    <p class="bc-sub" data-t="st.sub"></p>
+    <p class="bc-multi" data-t="multi"></p>
+  </div>
+  <div class="scr-body"><div class="bc-opts" id="stList"></div></div>
+  <div class="scr-foot"><button class="bc-btn" data-go="loader" data-need="start"><span data-t="cont"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- LOADER -->
+<section class="scr" data-id="loader">
+  <div class="scr-top" style="padding-top:62px">
+    <img class="bc-orb" src="img/orb.png" alt="">
+    <h2 class="bc-lh" data-t="ld.h"></h2>
+  </div>
+  <div class="scr-body">
+    <div class="bc-bar" id="ldBar"><div class="r"><span id="ldLab"></span><b id="ldPct">0%</b></div><div class="t"><i id="ldFill"></i></div></div>
+    <div class="bc-echo" id="ldEcho"></div>
+    <div class="bc-yn off" id="yn">
+      <small data-t="ld.pre"></small>
+      <p data-t="ld.q"></p>
+      <div class="b"><button class="bc-no" id="ynNo" data-t="no"></button><button class="bc-yes" id="ynYes" data-t="yes"></button></div>
+    </div>
+  </div>
+  <div class="scr-foot" style="padding-top:0;padding-bottom:28px"></div>
+</section>
+
+<!-- PLAN -->
+<section class="scr" data-id="plan">
+  <div class="scr-top" style="padding-top:58px"></div>
+  <div class="scr-body">
+    <h2 class="bc-pt" id="planT"></h2>
+    <p class="bc-ps" id="planS"></p>
+    <div class="bc-pill"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span id="planSess"></span></span><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="pl.min"></span></span></div>
+    <div class="bc-built">
+      <div class="k" id="pbK"></div>
+      <div class="bc-row"><span data-t="pl.why"></span><b id="pbWhy"></b></div>
+      <div class="bc-row"><span data-t="pl.bible"></span><b id="pbBible"></b></div>
+      <div class="bc-row"><span data-t="pl.start"></span><b id="pbStart"></b></div>
+      <div class="bc-row"><span data-t="pl.finish"></span><b id="pbFinish"></b></div>
+    </div>
+    <div class="bc-days" id="planDays"></div>
+    <div class="bc-art hidden" id="planArtW"><img id="planArt" src="" alt=""></div>
+  </div>
+  <div class="scr-foot"><button class="bc-btn" data-go="paywall"><span data-t="pl.cta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- PAYWALL -->
+<section class="scr scr--pay" data-id="paywall">
+  <button class="bc-x" id="payClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 5 5 19M5 5l14 14"/></svg></button>
+  <div class="scr-top">
+    <div class="bc-hero">
+      <div class="bc-sun"></div>
+      <div class="bc-cloud" style="left:44px;top:18px;width:70px"></div>
+      <div class="bc-cloud" style="right:34px;top:60px;width:54px"></div>
+      <div class="bc-parr"><img id="payArt" src="img/day1.jpg" alt=""></div>
+    </div>
+    <div class="bc-proofrow">
+      <span><svg viewBox="0 0 24 24" fill="#F4B63F"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><b>4.9</b>&nbsp;<span data-t="pw.stars"></span></span>
+      <span><svg viewBox="0 0 24 24" fill="#E3A6D6"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5zM14.5 19c0-1.8-.6-3.3-1.6-4.4 3.6-.6 7.1 1 7.1 4.4z"/></svg><b>40M+</b></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10v-6z" fill="#8EC5D6"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-t="pw.safe"></span></span>
+    </div>
+  </div>
+  <div class="scr-body">
+    <h2 class="bc-payh" id="payH"></h2>
+    <div class="bc-feat" id="featList"></div>
+    <div class="bc-rev"><span class="av" id="revAv"></span><div><b id="revN"></b><span class="st">★★★★★</span><p id="revQ"></p></div></div>
+    <button class="bc-tog" id="payTog"><span data-t="pw.tog"></span><span class="bc-sw"><i></i></span></button>
+    <div class="bc-plans">
+      <button class="bc-plan" data-v="trial"><span class="t" data-t="pw.trT"></span><span class="s" data-t="pw.trS"></span></button>
+      <button class="bc-plan" data-v="year"><span class="t" data-t="pw.yrT"></span><span class="s" data-t="pw.yrS"></span></button>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <p class="bc-cancel" id="payCancel"></p>
+    <button class="bc-btn" id="payCta"><span id="payCtaT"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="bc-legal"><a data-t="lg.terms"></a><a data-t="lg.priv"></a><a data-t="lg.rest"></a></div>
+  </div>
+</section>
+
+<!-- OFFER ON CLOSE -->
+<section class="scr sheet" data-id="offer">
+  <button class="bc-x" id="offClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 5 5 19M5 5l14 14"/></svg></button>
+  <div class="scr-top" style="padding-top:50px">
+    <div class="bc-oe" data-t="of.e"></div>
+    <h2 class="bc-oh" data-t="of.h"></h2>
+    <p class="bc-os" data-t="of.s"></p>
+  </div>
+  <div class="scr-body">
+    <div class="bc-tbl" id="ofTbl"></div>
+    <div class="bc-cmp">
+      <div class="bc-plan"><span><span class="t" data-t="of.wk"></span><span class="s" data-t="of.wkS"></span></span><span class="r"><b>$4.99</b><span data-t="of.pw"></span></span></div>
+      <div class="bc-plan on"><span><span class="t" data-t="of.mo"></span><span class="s" data-t="of.moS"></span></span><span class="r"><b>$12.99</b><span class="bc-less" data-t="of.less"></span></span></div>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <p class="bc-cancel" data-t="of.bill" style="font-weight:600;font-size:12.5px"></p>
+    <button class="bc-btn" id="offerCta"><span data-t="of.cta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- AFTER PURCHASE -->
+<section class="scr" data-id="after">
+  <div class="scr-top" style="padding-top:56px"><img class="bc-rem" src="img/reminder.png" alt=""></div>
+  <div class="scr-body">
+    <h2 class="bc-ah" data-t="af.h"></h2>
+    <p class="bc-as" data-t="af.s"></p>
+    <p class="bc-why" id="afWhy"></p>
+    <div class="bc-alert" id="afAlert">
+      <b data-t="af.alT"></b><p data-t="af.alB"></p>
+      <div class="ab"><button id="afNo" data-t="af.skip"></button><button id="afYes" data-t="af.allow"></button></div>
+    </div>
+    <p class="bc-ok" id="afOk"></p>
+  </div>
+  <div class="scr-foot"><button class="bc-btn" data-go="brought"><span data-t="cont"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+        </div>
+      </div>
+    </div>
+    <div class="demo-cap hidden" id="demoCap"><div class="bar"><i id="demoProg"></i></div><p id="demoTxt"></p><button id="demoStop">Stop</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Jump to any screen — answers already filled in.</p>
+    <div class="qr"><img src="img/qr.svg?v=1" alt="QR code for this prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ================= copy, per language (phone screens only) ================= */
+var LANGS = ['en','es','pt'];
+var LOCALE = {en:'en-US', es:'es-MX', pt:'pt-BR'};
+var T = {
+ 'cont':   ["Continue","Continuar","Continuar"],
+ 'multi':  ["Select one or more","Elige una o más","Escolha uma ou mais"],
+ 'br.h':   ["Something brought you here today.","Algo te trajo aquí hoy.","Algo trouxe você aqui hoje."],
+ 'br.v':   ["“For I know the plans I have for you”","“Porque yo sé los planes que tengo para ustedes”","“Porque sou eu que conheço os planos que tenho para vocês”"],
+ 'br.vr':  ["Jeremiah 29:11","Jeremías 29:11","Jeremias 29:11"],
+ 'ch.h':   ["If you could change one thing…","Si pudieras cambiar una cosa…","Se você pudesse mudar uma coisa…"],
+ 'den.h':  ["<b>{n}</b>, we need to get this right for you","<b>{n}</b>, queremos hacerlo bien para ti","<b>{n}</b>, queremos acertar para você"],
+ 'ver.h':  ["Which Bible speaks to your heart?","¿Qué Biblia le habla a tu corazón?","Qual Bíblia fala ao seu coração?"],
+ 'st.h':   ["How should we start making it clear?","¿Cómo empezamos a hacerla clara?","Como começamos a deixar mais claro?"],
+ 'st.sub': ["Your first 7 days will be built around making the Bible clear.","Tus primeros 7 días se construirán para que la Biblia sea clara.","Seus primeiros 7 dias serão montados para deixar a Bíblia clara."],
+ 'ld.h':   ["Analyzing your answers","Analizando tus respuestas","Analisando suas respostas"],
+ 'ld.b1':  ["Taking in every word","Leyendo cada palabra","Lendo cada palavra"],
+ 'ld.b2':  ["Matching {v} to your tradition","Ajustando {v} a tu tradición","Ajustando {v} à sua tradição"],
+ 'ld.b3':  ["Building {p}","Creando {p}","Criando {p}"],
+ 'ld.e2':  ["You want to <b>{c}</b>","Quieres <b>{c}</b>","Você quer <b>{c}</b>"],
+ 'ld.e4':  ["Starting with <b>{s}</b>","Empezando con <b>{s}</b>","Começando com <b>{s}</b>"],
+ 'ld.pre': ["To move forward, please specify","Para continuar, indícanos","Para continuar, responda"],
+ 'ld.q':   ["Did it feel good to finally say that?","¿Se sintió bien decirlo por fin?","Foi bom finalmente dizer isso?"],
+ 'yes':    ["Yes","Sí","Sim"], 'no':["No","No","Não"],
+ 'pl.sess':["{n} Sessions","{n} sesiones","{n} sessões"],
+ 'pl.min': ["< 5 min/day","< 5 min/día","< 5 min/dia"],
+ 'pl.built':["Built for {n}","Creado para {n}","Criado para {n}"],
+ 'pl.why': ["You came because","Viniste porque","Você veio porque"],
+ 'pl.bible':["Tradition · Bible","Tradición · Biblia","Tradição · Bíblia"],
+ 'pl.start':["Starts with","Empieza con","Começa com"],
+ 'pl.finish':["Session 7 on","Sesión 7 el","Sessão 7 em"],
+ 'pl.day': ["DAY {n}","DÍA {n}","DIA {n}"],
+ 'pl.cta': ["Start My Plan","Empezar mi plan","Começar meu plano"],
+ 'pw.stars':["stars","estrellas","estrelas"],
+ 'pw.safe':["Safe & private","Seguro y privado","Seguro e privado"],
+ 'pw.h':   ["{n}, {p} starts today","{n}, {p} empieza hoy","{n}, {p} começa hoje"],
+ 'pw.f1':  ["Personal prayers and Scripture for the parts of life that feel heavy","Oraciones y Escrituras personales para lo que se siente pesado","Orações e Escrituras pessoais para o que pesa na vida"],
+ 'pw.f2':  ["A plan shaped around your season, not generic advice","Un plan hecho para tu momento, no consejos genéricos","Um plano feito para o seu momento, não conselhos genéricos"],
+ 'pw.f3':  ["Daily peace, guidance, and encouragement you can come back to","Paz, guía y ánimo diarios a los que puedes volver","Paz, direção e ânimo diários para você voltar sempre"],
+ 'pw.tog': ["I want to try the app for free","Quiero probar la app gratis","Quero testar o app grátis"],
+ 'pw.trT': ["7 Days Free Trial","Prueba gratis de 7 días","Teste grátis de 7 dias"],
+ 'pw.trS': ["Then $4.99 per week. No payment now","Luego $4.99 por semana. Sin pago ahora","Depois $4.99 por semana. Sem pagamento agora"],
+ 'pw.yrT': ["Yearly Access","Acceso anual","Acesso anual"],
+ 'pw.yrS': ["billed yearly at $39.99","cobro anual de $39.99","cobrança anual de $39.99"],
+ 'pw.cTr': ["Cancel anytime before {d}","Cancela cuando quieras antes del {d}","Cancele quando quiser antes de {d}"],
+ 'pw.ctaTr':["Try for Free","Probar gratis","Testar grátis"],
+ 'pw.ctaYr':["Continue","Continuar","Continuar"],
+ 'lg.terms':["Terms of use","Términos de uso","Termos de uso"],
+ 'lg.priv':["Privacy policy","Privacidad","Privacidade"],
+ 'lg.rest':["Restore","Restaurar","Restaurar"],
+ 'of.e':   ["Before you go","Antes de irte","Antes de ir"],
+ 'of.h':   ["Not ready for a trial?","¿No quieres una prueba?","Não quer um teste?"],
+ 'of.s':   ["Go month to month instead. No trial, no reminder to watch for, cancel anytime.","Mejor mes a mes. Sin prueba, sin recordatorios, cancela cuando quieras.","Vá de mês em mês. Sem teste, sem lembrete, cancele quando quiser."],
+ 'of.free':["Free","Gratis","Grátis"], 'of.prem':["Premium","Premium","Premium"],
+ 'of.r1':  ["The whole Bible, read and listen","Toda la Biblia, leer y escuchar","A Bíblia inteira, ler e ouvir"],
+ 'of.r2':  ["Daily verse, devotional and prayer","Versículo, devocional y oración diarios","Versículo, devocional e oração diários"],
+ 'of.r3':  ["AI chat about the Bible","Chat de IA sobre la Biblia","Chat de IA sobre a Bíblia"],
+ 'of.r3f': ["Daily","Diario","Diário"], 'of.r3p':["Unlimited","Ilimitado","Ilimitado"],
+ 'of.r4':  ["Full access to every feature","Acceso a todas las funciones","Acesso a todos os recursos"],
+ 'of.r5':  ["Your 7-day plan, every session","Tu plan de 7 días, cada sesión","Seu plano de 7 dias, cada sessão"],
+ 'of.wk':  ["Weekly","Semanal","Semanal"], 'of.wkS':["About $21.62 a month","Unos $21.62 al mes","Cerca de $21.62 por mês"],
+ 'of.pw':  ["per week","por semana","por semana"],
+ 'of.mo':  ["Monthly","Mensual","Mensal"], 'of.moS':["Billed monthly · no trial","Cobro mensual · sin prueba","Cobrança mensal · sem teste"],
+ 'of.less':["40% LESS THAN WEEKLY","40% MENOS QUE SEMANAL","40% MENOS QUE SEMANAL"],
+ 'of.bill':["$12.99 today, then every month. Cancel anytime in Settings.","$12.99 hoy y luego cada mes. Cancela cuando quieras en Ajustes.","$12.99 hoje e depois todo mês. Cancele quando quiser em Ajustes."],
+ 'of.cta': ["Start Monthly – $12.99","Empezar mensual – $12.99","Começar mensal – $12.99"],
+ 'af.h':   ["Don't let tomorrow start without God","Que mañana no empiece sin Dios","Não deixe o amanhã começar sem Deus"],
+ 'af.s':   ["One verse each morning. Most users say it changed their whole day.","Un versículo cada mañana. La mayoría dice que les cambió el día.","Um versículo a cada manhã. A maioria diz que mudou o dia inteiro."],
+ 'af.whyTr':["On <b>day 5</b>, {d}, we'll check in.<br>If it's not for you, cancel in one tap.","El <b>día 5</b>, {d}, te escribiremos.<br>Si no es para ti, cancela con un toque.","No <b>dia 5</b>, {d}, vamos avisar você.<br>Se não for para você, cancele com um toque."],
+ 'af.whyD':["Get each new session of <b>{p}</b> in the morning.","Recibe cada sesión de <b>{p}</b> por la mañana.","Receba cada sessão de <b>{p}</b> pela manhã."],
+ 'af.alT': ["“Bible Chat” Would Like to Send You Notifications","“Bible Chat” quiere enviarte notificaciones","“Bible Chat” gostaria de enviar notificações"],
+ 'af.alB': ["Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.","Las notificaciones pueden incluir alertas, sonidos y globos. Puedes configurarlas en Ajustes.","As notificações podem incluir alertas, sons e indicadores. Configure em Ajustes."],
+ 'af.skip':["Skip","Omitir","Pular"], 'af.allow':["Allow","Permitir","Permitir"],
+ 'af.on':  ["Reminders are on.","Recordatorios activados.","Lembretes ativados."],
+ 'af.off': ["No problem. You can turn them on in Settings.","Sin problema. Puedes activarlos en Ajustes.","Sem problema. Você pode ativar em Ajustes."]
+};
+var IC = {
+ clock:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12H8.5" stroke="#F7F6F0" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+ flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 3-2.2 4.6-3.6 6.7C7 11.4 6.5 13 6.5 14.6a5.5 5.5 0 0 0 11 0c0-2.8-1.6-4.8-2.6-6-.2 1.4-.8 2.4-1.7 2.9.4-3.5-.3-6.6-1.2-9Z"/><path d="M12 20c-1.6 0-2.7-1.2-2.7-2.7 0-1.6 1.4-2.6 2.2-3.8.5 1.2 1.5 1.7 2 2.6.6 1.6-.2 3.9-1.5 3.9Z" fill="#F7F6F0"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 4.5 5.4v6.3c0 4.8 3.2 8.6 7.5 9.8 4.3-1.2 7.5-5 7.5-9.8V5.4z"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 20.5A8.6 8.6 0 0 1 10 4.6a7 7 0 1 0 9.4 9.9 8.6 8.6 0 0 1-4.9 6Z"/><path d="m17.5 3 .6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6zM20.5 8.5l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 5.2c3-.9 6.1-.6 8.8 1v13.4c-2.7-1.4-5.8-1.7-8.8-.9zM21.5 5.2c-3-.9-6.1-.6-8.8 1v13.4c2.7-1.4 5.8-1.7 8.8-.9z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>'
+};
+var BROUGHT = [
+  {k:'time',i:'clock',l:['I never find time for the Bible','Nunca encuentro tiempo para la Biblia','Nunca encontro tempo para a Bíblia'],s:['you never find time for the Bible','nunca encuentras tiempo','nunca encontra tempo']},
+  {k:'closer',i:'flame',l:['I want to grow closer to God','Quiero acercarme más a Dios','Quero me aproximar de Deus'],s:['you want to grow closer to God','quieres acercarte a Dios','quer se aproximar de Deus']},
+  {k:'tempt',i:'shield',l:["I'm fighting a temptation",'Estoy luchando contra una tentación','Estou lutando contra uma tentação'],s:["you're fighting a temptation",'luchas contra una tentación','luta contra uma tentação']},
+  {k:'peace',i:'moon',l:['I need peace in my life','Necesito paz en mi vida','Preciso de paz na minha vida'],s:['you need peace','necesitas paz','precisa de paz']},
+  {k:'hard',i:'book',l:['I find the Bible hard to understand','La Biblia me cuesta entenderla','Acho a Bíblia difícil de entender'],s:['the Bible feels hard','la Biblia te cuesta','a Bíblia parece difícil']},
+  {k:'enjoy',i:'star',l:['I want to enjoy the Bible','Quiero disfrutar la Biblia','Quero aproveitar a Bíblia'],s:['you want to enjoy it','quieres disfrutarla','quer aproveitá-la']}
+];
+var CHANGE = [
+  {k:'understand',l:['Understand what I read','Entender lo que leo','Entender o que leio'],e:['understand what you read','entender lo que lees','entender o que lê']},
+  {k:'tools',l:['Study the Bible with better tools','Estudiar la Biblia con mejores herramientas','Estudar a Bíblia com ferramentas melhores'],e:['study with better tools','estudiar con mejores herramientas','estudar com ferramentas melhores']},
+  {k:'play',l:['Play and test my Bible knowledge','Jugar y poner a prueba lo que sé de la Biblia','Jogar e testar meu conhecimento da Bíblia'],e:['test your Bible knowledge','poner a prueba lo que sabes','testar o que sabe']}
+];
+var DENOMS = [
+  {k:'catholic',l:['Catholic','Católica','Católica']},{k:'protestant',l:['Protestant','Protestante','Protestante']},
+  {k:'anglican',l:['Anglican / Episcopal','Anglicana / Episcopal','Anglicana / Episcopal']},{k:'lutheran',l:['Lutheran','Luterana','Luterana']},
+  {k:'reformed',l:['Reformed / Calvinist','Reformada / Calvinista','Reformada / Calvinista']},{k:'evangelical',l:['Evangelical','Evangélica','Evangélica']},
+  {k:'baptist',l:['Baptist','Bautista','Batista']},{k:'pentecostal',l:['Pentecostal','Pentecostal','Pentecostal']}
+];
+var VERSIONS = [
+  {k:'rsvce',s:'RSVCE',l:'Revised Standard Version Catholic Edition (RSVCE)'},{k:'cpdv',s:'CPDV',l:'Catholic Public Domain Version (CPDV)'},
+  {k:'niv',s:'NIV',l:'New International Version (NIV)'},{k:'kjv',s:'KJV',l:'King James Version (KJV)'},
+  {k:'nkjv',s:'NKJV',l:'New King James Version (NKJV)'},{k:'amp',s:'AMP',l:'Amplified (AMP)'},
+  {k:'other',s:['Other','Otra','Outra'],l:['Other','Otra','Outra']}
+];
+var START = [
+  {k:'verse',l:['One explained verse per day','Un versículo explicado al día','Um versículo explicado por dia'],s:['one explained verse a day','un versículo explicado al día','um versículo explicado por dia']},
+  {k:'stories',l:['Short visual Bible stories','Historias bíblicas visuales y cortas','Histórias bíblicas visuais e curtas'],s:['visual stories','historias visuales','histórias visuais']},
+  {k:'guided',l:['A guided reading plan','Un plan de lectura guiado','Um plano de leitura guiado'],s:['a guided reading plan','un plan guiado','um plano guiado']},
+  {k:'quiz',l:['Quiz my knowledge','Pon a prueba lo que sé','Teste meu conhecimento'],s:['quizzes','preguntas','quizzes']}
+];
+var PLANS = {
+  clear:{t:['Clear Steps Into Scripture','Pasos claros hacia las Escrituras','Passos claros nas Escrituras'],
+    s:['This week, confusing passages become clearer as God meets you with simple, steady understanding.','Esta semana, los pasajes confusos se aclaran mientras Dios te encuentra con una comprensión sencilla y constante.','Nesta semana, passagens confusas ficam mais claras enquanto Deus encontra você com um entendimento simples e firme.'],
+    days:[{img:'img/day1.jpg',t:["You're Not Failing",'No estás fallando','Você não está falhando'],d:['Feel seen in the confusion and breathe again.','Siéntete visto en la confusión y vuelve a respirar.','Sinta-se visto na confusão e respire de novo.']},
+          {img:'img/day2.jpg',t:['When Reading Feels Heavy','Cuando leer se hace pesado','Quando ler pesa'],d:['Let God meet you in the part that feels stuck.','Deja que Dios te encuentre en la parte que se atasca.','Deixe Deus encontrar você na parte que travou.']},
+          {img:'img/day3.jpg',t:['A Story You Can See','Una historia que puedes ver','Uma história que você pode ver'],d:['Watch Scripture open up through a simple, visual scene.','Mira cómo se abren las Escrituras en una escena sencilla y visual.','Veja as Escrituras se abrirem numa cena simples e visual.']}]},
+  anxiety:{img:'img/plan-anxiety.jpg',t:['Journey to Overcome Anxiety','Camino para superar la ansiedad','Jornada para vencer a ansiedade']},
+  voice:{img:'img/plan-voice.jpg',t:["Hearing God's Voice",'Escuchar la voz de Dios','Ouvir a voz de Deus']},
+  custom:{img:'img/plan-custom.jpg',t:['Your 7-day journey','Tu camino de 7 días','Sua jornada de 7 dias']}
+};
+var PSUB = ['Seven short sessions, built from what you just told us.','Siete sesiones cortas, creadas con lo que nos acabas de contar.','Sete sessões curtas, criadas com o que você acabou de contar.'];
+var REVIEWS = {
+  faith:{n:'Faith',c:'#E6B49A',q:'“…it made me a daily schedule of things I need to work on it is really helpful.”'},
+  routine:{n:'A new routine',c:'#C4B3DA',q:'“This is really helping me on a daily basis, like it gives me clarity and peace of mind…”'}
+};
+var NAME = 'Anna', SESSIONS = 7;
+
+/* ================= state ================= */
+function defaults(){ return { lang:S0.lang, theme:S0.theme, brought:'hard', change:'understand', denom:'catholic', version:'rsvce',
+  start:['verse','stories'], yn:true, plan:'trial', notif:null, bought:'trial' }; }
+var S0 = {lang:'en', theme:'light'};
+var S = defaults();
+function L(){ return LANGS.indexOf(S.lang); }
+function t(k,v){ var s=(T[k]||[k])[L()]; if(v) Object.keys(v).forEach(function(x){ s=s.split('{'+x+'}').join(v[x]); }); return s; }
+function byK(a,k){ for(var i=0;i<a.length;i++) if(a[i].k===k) return a[i]; return null; }
+function pick(x){ return Array.isArray(x) ? x[L()] : x; }
+function planKey(){
+  if(S.brought==='peace') return 'anxiety';
+  if(S.brought==='closer') return 'voice';
+  if(S.brought==='hard' || S.brought==='time' || S.change==='understand') return 'clear';
+  return 'custom'; }
+function addDays(n){ var d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d; }
+function fmt(d,o){ return new Intl.DateTimeFormat(LOCALE[S.lang], o||{month:'long',day:'numeric',year:'numeric'}).format(d); }
+function startList(){ var li=L(); return S.start.map(function(k){ return byK(START,k).s[li]; }).join(', '); }
+
+/* ================= builders (re-run on language change) ================= */
+var TICK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+function opt(el,o,label,fn){ var b=document.createElement('button'); b.className='bc-opt'; b.dataset.v=o.k;
+  b.innerHTML=(o.i?'<span class="ic">'+IC[o.i]+'</span>':'')+'<span class="lb">'+label+'</span><span class="rd">'+TICK+'</span>';
+  b.addEventListener('click',fn); el.appendChild(b); return b; }
+function buildOpts(){
+  var li=L();
+  [['brList',BROUGHT,'brought'],['chList',CHANGE,'change'],['denList',DENOMS,'denom'],['verList',VERSIONS,'version']].forEach(function(r){
+    var el=document.getElementById(r[0]); el.innerHTML='';
+    r[1].forEach(function(o){ opt(el,o,pick(o.l),function(){ S[r[2]]=o.k; syncScreen(); }); });
+  });
+  var st=document.getElementById('stList'); st.innerHTML='';
+  START.forEach(function(o){ opt(st,o,o.l[li],function(){ var i=S.start.indexOf(o.k); if(i<0) S.start.push(o.k); else S.start.splice(i,1); syncScreen(); }); });
+  var tb=document.getElementById('ofTbl');
+  var ck='<span><span class="ck">'+TICK+'</span></span>', no='<span class="dash">—</span>';
+  tb.innerHTML='<div class="bc-tr"><span></span><span>'+t('of.free')+'</span><span>'+t('of.prem')+'</span></div>'
+   +'<div class="bc-tr"><span>'+t('of.r1')+'</span>'+ck+ck+'</div>'
+   +'<div class="bc-tr"><span>'+t('of.r2')+'</span>'+ck+ck+'</div>'
+   +'<div class="bc-tr"><span>'+t('of.r3')+'</span><span>'+t('of.r3f')+'</span><span class="y">'+t('of.r3p')+'</span></div>'
+   +'<div class="bc-tr"><span>'+t('of.r5')+'</span>'+no+ck+'</div>'
+   +'<div class="bc-tr"><span>'+t('of.r4')+'</span>'+no+ck+'</div>';
+  document.getElementById('featList').innerHTML=['pw.f1','pw.f2','pw.f3'].map(function(k){ return '<div class="bc-f"><span class="c">'+TICK+'</span><span>'+t(k)+'</span></div>'; }).join('');
+}
+function applyStatic(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.innerHTML=t(el.dataset.t); });
+  buildOpts();
+}
+
+/* ================= everything downstream reads S ================= */
+function syncScreen(){
+  var li=L();
+  [['brList','brought'],['chList','change'],['denList','denom'],['verList','version']].forEach(function(r){
+    document.querySelectorAll('#'+r[0]+' .bc-opt').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S[r[1]]); }); });
+  document.querySelectorAll('#stList .bc-opt').forEach(function(b){ b.classList.toggle('on', S.start.indexOf(b.dataset.v)>=0); });
+  document.querySelectorAll('[data-need]').forEach(function(b){ var v=S[b.dataset.need]; b.disabled = !v || (Array.isArray(v) && !v.length); });
+  document.getElementById('denH').innerHTML=t('den.h',{n:NAME});
+
+  var br=byK(BROUGHT,S.brought)||BROUGHT[4], ch=byK(CHANGE,S.change)||CHANGE[0], dn=(byK(DENOMS,S.denom)||DENOMS[0]).l[li],
+      vo=byK(VERSIONS,S.version)||VERSIONS[0], vs=pick(vo.s), pk=planKey(), P=PLANS[pk], pt=P.t[li], sl=S.start.length?startList():'—';
+
+  /* loader read-back */
+  document.getElementById('ldEcho').innerHTML=[
+    '“'+br.l[li]+'”', t('ld.e2',{c:ch.e[li]}), '<b>'+dn+'</b> · <b>'+vs+'</b>', t('ld.e4',{s:sl}) ]
+    .map(function(h){ return '<div><span class="c">'+TICK+'</span><span>'+h+'</span></div>'; }).join('');
+  paintLoader();
+
+  /* plan */
+  var fin=addDays(SESSIONS-1);
+  document.getElementById('planT').textContent=pt;
+  document.getElementById('planS').textContent=P.s?P.s[li]:PSUB[li];
+  document.getElementById('planSess').textContent=t('pl.sess',{n:SESSIONS});
+  document.getElementById('pbK').textContent=t('pl.built',{n:NAME});
+  document.getElementById('pbWhy').textContent=br.s[li];
+  document.getElementById('pbBible').textContent=dn+' · '+vs;
+  document.getElementById('pbStart').textContent=sl;
+  document.getElementById('pbFinish').textContent=fmt(fin,{weekday:'short',month:'short',day:'numeric'});
+  var dd=document.getElementById('planDays');
+  dd.innerHTML = P.days ? P.days.map(function(d,i){ return '<div class="bc-day'+(i%2?' r':'')+'"><img src="'+d.img+'" alt=""><div><small>'+t('pl.day',{n:i+1})+'</small><b>'+d.t[li]+'</b><span>'+d.d[li]+'</span></div></div>'; }).join('') : '';
+  document.getElementById('planArtW').classList.toggle('hidden',!!P.days);
+  if(!P.days) document.getElementById('planArt').src=P.img;
+
+  /* paywall */
+  document.getElementById('payArt').src = P.days ? P.days[0].img : P.img;
+  document.getElementById('payH').textContent=t('pw.h',{n:NAME,p:pt});
+  var R = (pk==='anxiety'||pk==='voice') ? REVIEWS.routine : REVIEWS.faith;
+  document.getElementById('revAv').textContent=R.n[0]; document.getElementById('revAv').style.background=R.c;
+  document.getElementById('revN').textContent=R.n; document.getElementById('revQ').textContent=R.q;
+  var tr=S.plan==='trial';
+  document.getElementById('payTog').classList.toggle('on',tr);
+  document.querySelectorAll('.scr--pay .bc-plan').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.plan); });
+  document.getElementById('payCancel').textContent= tr ? t('pw.cTr',{d:fmt(addDays(7))}) : '';
+  document.getElementById('payCtaT').textContent= tr ? t('pw.ctaTr') : t('pw.ctaYr');
+
+  /* after */
+  document.getElementById('afWhy').innerHTML = S.bought==='trial' ? t('af.whyTr',{d:fmt(addDays(5),{month:'long',day:'numeric'})}) : t('af.whyD',{p:pt});
+  document.getElementById('afAlert').classList.toggle('done',S.notif!==null);
+  document.getElementById('afOk').textContent = S.notif===null ? '' : (S.notif ? t('af.on') : t('af.off'));
+}
+
+/* ================= router ================= */
+var ORDER=['brought','change','denom','version','start','loader','plan','paywall','offer','after'];
+var LABEL={brought:'Why they came',change:'One thing',denom:'Tradition',version:'Bible',start:'Starts with',loader:'Loader',plan:'Your plan',paywall:'Paywall',offer:'Offer on close',after:'After purchase'};
+var scr={}, hist=[], cur='brought', loadTimers=[];
+document.querySelectorAll('.scr').forEach(function(s){ scr[s.dataset.id]=s; });
+
+function chrome(){ var dark=S.theme==='dark';
+  document.getElementById('sbar').classList.toggle('light',dark); document.getElementById('homebar').classList.toggle('light',dark); }
+function enter(id){ chrome(); paintChips(); paintPanel(); clearLoad();
+  if(id==='loader') runLoader(); else LD.stage=4, paintLoader();
+  if(id==='after'){ S.notif=null; syncScreen(); }
+  var b=scr[id].querySelector('.scr-body'); if(b) b.scrollTop=0; }
+function go(id,opts){
+  opts=opts||{}; if(id===cur) return;
+  var from=scr[cur], to=scr[id];
+  if(!opts.back) hist.push(cur);
+  if(from){ from.classList.remove('is-active');
+    if(!to.classList.contains('sheet') && !from.classList.contains('sheet')) from.classList.add('is-past'); }
+  Object.keys(scr).forEach(function(k){ if(k!==id&&k!==cur) scr[k].classList.remove('is-active'); });
+  if(to.classList.contains('sheet')) from.classList.add('is-active');
+  to.classList.remove('is-past'); to.classList.add('is-active');
+  cur=id; enter(id);
+}
+function jump(id){
+  var i=ORDER.indexOf(id);
+  Object.keys(scr).forEach(function(k){ scr[k].classList.add('nofx'); scr[k].classList.remove('is-active','is-past'); });
+  hist=ORDER.slice(0,i<0?0:i);
+  if(id==='offer') scr.paywall.classList.add('is-active');
+  scr[id].classList.add('is-active'); cur=id;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    Object.keys(scr).forEach(function(k){ scr[k].classList.remove('nofx'); }); }); });
+  syncScreen(); enter(id);
+}
+var chipsBuilt=false;
+function paintChips(){
+  var c=document.getElementById('chips');
+  if(!chipsBuilt){ chipsBuilt=true;
+    ORDER.forEach(function(id){
+      var b=document.createElement('button'); b.className='chip'+(id==='offer'?' offer':''); b.textContent=LABEL[id];
+      b.dataset.id=id; b.onclick=function(){ stopDemo(); jump(id); }; c.appendChild(b);
+    });
+  }
+  c.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b.dataset.id===cur); });
+}
+
+/* ================= loader: their one bar + their Yes / No card, now reading answers back ================= */
+var LD={stage:4, q:false};
+function clearLoad(){ loadTimers.forEach(clearTimeout); loadTimers=[]; }
+function lt(fn,ms){ loadTimers.push(setTimeout(fn,ms*(demo.on?0.5:1))); }
+function paintLoader(){
+  var st=LD.stage, pct=[0,50,50,75,100][st], li=L();
+  var vo=byK(VERSIONS,S.version)||VERSIONS[0], pt=PLANS[planKey()].t[li];
+  var lab = st<=2 ? t('ld.b1') : st===3 ? t('ld.b2',{v:pick(vo.s)}) : t('ld.b3',{p:pt});
+  document.getElementById('ldLab').textContent=lab;
+  document.getElementById('ldPct').textContent=pct+'%';
+  document.getElementById('ldFill').style.width=pct+'%';
+  var shown=[0,0,2,3,4][st];
+  document.querySelectorAll('#ldEcho > div').forEach(function(d,i){ d.classList.toggle('on', i<shown); });
+  document.getElementById('yn').classList.toggle('off', !LD.q);
+}
+function runLoader(){
+  LD.stage=0; LD.q=false; paintLoader();
+  lt(function(){ LD.stage=1; paintLoader(); },300);
+  lt(function(){ LD.stage=2; paintLoader(); },900);
+  lt(function(){ LD.q=true; paintLoader(); },1500);
+}
+function answer(v){
+  if(cur!=='loader' || !LD.q) return;
+  S.yn=v; LD.q=false; paintLoader();
+  lt(function(){ LD.stage=3; paintLoader(); },250);
+  lt(function(){ LD.stage=4; paintLoader(); },1000);
+  lt(function(){ if(cur==='loader') go('plan'); },1800);
+}
+document.getElementById('ynYes').addEventListener('click',function(){ answer(true); });
+document.getElementById('ynNo').addEventListener('click',function(){ answer(false); });
+
+/* ================= wiring ================= */
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) go(b.dataset.go); }); });
+document.getElementById('payTog').addEventListener('click',function(){ S.plan= S.plan==='trial' ? 'year' : 'trial'; syncScreen(); });
+document.querySelectorAll('.scr--pay .bc-plan').forEach(function(b){ b.addEventListener('click',function(){ S.plan=b.dataset.v; syncScreen(); }); });
+document.getElementById('payClose').addEventListener('click',function(){ go('offer'); });
+document.getElementById('offClose').addEventListener('click',function(){ jump('brought'); });
+document.getElementById('payCta').addEventListener('click',function(){ S.bought=S.plan; go('after'); syncScreen(); });
+document.getElementById('offerCta').addEventListener('click',function(){ S.bought='month'; go('after'); syncScreen(); });
+document.getElementById('afYes').addEventListener('click',function(){ if(S.notif===null){ S.notif=true; syncScreen(); } });
+document.getElementById('afNo').addEventListener('click',function(){ if(S.notif===null){ S.notif=false; syncScreen(); } });
+
+function setSeg(id,attr,val){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+function setLang(l){ S.lang=l; S0.lang=l; setSeg('segLang','lang',l); applyStatic(); syncScreen(); paintPanel(); }
+function setTheme(th){ S.theme=th; S0.theme=th; document.getElementById('phoneIn').classList.toggle('dark',th==='dark'); setSeg('segTheme','theme',th); chrome(); }
+document.querySelectorAll('#segLang button').forEach(function(b){ b.addEventListener('click',function(){ stopDemo(); setLang(b.dataset.lang); }); });
+document.querySelectorAll('#segTheme button').forEach(function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.theme); }); });
+
+/* ================= the 30-second walkthrough ================= */
+var demo={tok:0,on:false,t0:0,iv:null}, finger=document.getElementById('finger'), phoneIn=document.getElementById('phoneIn');
+function W(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function cap(txt){ document.getElementById('demoTxt').textContent=txt; }
+async function tap(sel,tok){
+  if(demo.tok!==tok) throw 0;
+  var el=document.querySelector(sel); if(!el) return;
+  var r=el.getBoundingClientRect(), p=phoneIn.getBoundingClientRect(), z=p.width/phoneIn.offsetWidth||1;
+  finger.style.left=((r.left-p.left+r.width/2)/z)+'px'; finger.style.top=((r.top-p.top+r.height/2)/z)+'px';
+  finger.classList.add('show'); await W(340); if(demo.tok!==tok) throw 0;
+  finger.classList.add('press'); await W(110); finger.classList.remove('press'); el.click(); await W(150);
+  if(demo.tok!==tok) throw 0;
+}
+async function pause(ms,tok){ await W(ms); if(demo.tok!==tok) throw 0; }
+async function waitQ(tok){ for(var i=0;i<40;i++){ if(LD.q) return; await pause(60,tok); } }
+function startDemo(){
+  stopDemo(); var tok=++demo.tok; demo.on=true; demo.t0=Date.now();
+  var keep={lang:S.lang,theme:S.theme}; S=defaults(); S.lang=keep.lang; S.theme=keep.theme;
+  S.brought=null; S.change=null; S.denom=null; S.version=null; S.start=[];
+  applyStatic(); jump('brought');
+  document.getElementById('demoCap').classList.remove('hidden');
+  demo.iv=setInterval(function(){ document.getElementById('demoProg').style.width=Math.min(100,(Date.now()-demo.t0)/290)+'%'; },200);
+  (async function(){
+    try{
+      cap('Your questions, kept as they are. Why they came today.'); await pause(900,tok);
+      await tap('#brList [data-v=hard]',tok); await pause(200,tok); await tap('[data-id=brought] .bc-btn',tok);
+      cap('The one thing they would change.'); await pause(400,tok);
+      await tap('#chList [data-v=understand]',tok); await pause(200,tok); await tap('[data-id=change] .bc-btn',tok);
+      cap('Their tradition, with the name they gave you.'); await pause(450,tok);
+      await tap('#denList [data-v=catholic]',tok); await pause(200,tok); await tap('[data-id=denom] .bc-btn',tok);
+      cap('Their Bible.'); await pause(350,tok);
+      await tap('#verList [data-v=rsvce]',tok); await pause(200,tok); await tap('[data-id=version] .bc-btn',tok);
+      cap('How they want to start.'); await pause(350,tok);
+      await tap('#stList [data-v=verse]',tok); await tap('#stList [data-v=stories]',tok); await pause(150,tok); await tap('[data-id=start] .bc-btn',tok);
+      cap('Your loader, now reading every answer back. Your Yes or No card stays.');
+      await waitQ(tok); await pause(300,tok); await tap('#ynYes',tok);
+      await pause(1100,tok);
+      cap('Their plan, with what it was built from.'); await pause(1900,tok);
+      await tap('[data-id=plan] .bc-btn',tok);
+      cap('The paywall names their plan, with a review of yours above the prices.'); await pause(2300,tok);
+      await tap('#payTog',tok); await pause(600,tok); await tap('#payTog',tok); await pause(400,tok);
+      cap('They close it. A second chance on your own $12.99 monthly price.'); await tap('#payClose',tok); await pause(2500,tok);
+      cap('That is the flow. Use the chips under the phone to open any screen.');
+      finger.classList.remove('show'); await pause(1600,tok); stopDemo();
+    }catch(e){}
+  })();
+}
+function stopDemo(){ if(!demo.on) return; demo.tok++; demo.on=false; clearInterval(demo.iv); finger.classList.remove('show','press');
+  document.getElementById('demoCap').classList.add('hidden'); }
+document.getElementById('demoBtn').addEventListener('click',startDemo);
+document.getElementById('demoStop').addEventListener('click',stopDemo);
+phoneIn.addEventListener('pointerdown',function(e){ if(e.isTrusted && demo.on) stopDemo(); });
+</script>
+<script>
+/* ---- the short panel: hypothesis + potential outcome, nothing else ---- */
+var PANEL = {
+brought:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try keeping this question exactly as it is, <b>because the reason they came is the first thing the loader and the plan should say back to them</b>. Pick “I need peace in my life” and the plan, the paywall and its review all change.',
+ kept:'Your headline, Jeremiah 29:11 in olive serif, your six cards with their icons and the radio on the right, and the grey Continue until they pick. The reviews screen and the notification prompt that come before this today are moved, see ideas 03 and 05.',
+ out:'CR +10–15%'},
+change:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try this question unchanged, <b>because “understand what I read” is the promise your plan is named after, and the loader should repeat it word for word</b>.',
+ kept:'Your headline and all three options, in your order. “How long have you felt this way”, the “it doesn’t have to be complicated” screen, age, gender, “Your plan should start with…” and the graph stay in your flow between here and the loader, unchanged. They are skipped in this prototype only to keep it short.',
+ out:'CR +10–15%'},
+denom:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try keeping the name in the headline, <b>because you already use it here, and the same name belongs on the plan card and the paywall</b>.',
+ kept:'Your headline with their name in bold, and your eight traditions in your order. The name comes from your own name step earlier in the flow.',
+ out:'CR +10–15%'},
+version:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try carrying the version they pick onto the loader and the plan, <b>because today nothing before the price shows that it was heard</b>.',
+ kept:'“Which Bible speaks to your heart?” and your seven versions, word for word.',
+ out:'CR +10–15%'},
+start:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try showing these picks on the plan as “Starts with”, <b>because they chose how their first 7 days should feel, and the plan should show it</b>.',
+ kept:'Your headline, your “Your first 7 days…” line, “Select one or more” and your four options.',
+ out:'CR +10–15%'},
+loader:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try listing their answers under your bar as it fills, <b>because “Taking in every word” is a promise, and showing the words keeps it</b>. The bar label moves from your line to their Bible, then to the plan’s name.',
+ kept:'Your glowing orb, “Analyzing your answers”, the single olive bar with its percentage, and the card with “Did it feel good to finally say that?” word for word.',
+ out:'CR +10–15%'},
+plan:{n:4,t:'Read their answers back while it builds',
+ hyp:'Try a short “Built for Anna” card under your sessions pill, <b>because a plan that shows what made it reads as made for them, not handed out</b>. Session 7 lands six days from today.',
+ kept:'Your plan screen: the serif title, your line about this week, “7 Sessions | < 5 min/day”, Day 1 to Day 3 with your own art, and Start My Plan. Your “Your plan is built, free for 7 days” and “On day 5, we’ll check in” screens still follow it, unchanged.',
+ out:'CR +10–15%'},
+paywall:{n:2,t:'Name their plan on the paywall',
+ hyp:'Try “Anna, Clear Steps Into Scripture starts today” with the Day 1 art in your sun, <b>because three screens earlier they saw their plan, and the paywall then speaks about “what you’re carrying” in general</b>. Pick “I need peace” on the first screen and the paywall changes with it.',
+ hyp2:'Try one of your own reviews right above the plans, <b>because the reviews open the flow before anyone has answered, and the paywall has the 4.9 and 40M+ but no voice</b>. Faith’s words are quoted exactly as they appear in your app.',
+ n2:5, out2:'CR +10–15%',
+ kept:'Your X top-left, sun and clouds, the 4.9 stars · 40M+ · Safe & private row, your three bullets word for word, the free-trial toggle, both plan cards, “Cancel anytime before” with a real date, and Try for Free. Prices are your US store prices: $4.99 a week after 7 free days, or $39.99 a year.',
+ out:'CR +15–20%'},
+offer:{n:1,t:'Give a second chance when they say no',
+ hyp:'Try your Premium Monthly at $12.99 when they close the paywall, with no trial, <b>because it is already in your store, and $4.99 a week is about $21.62 a month, so monthly is 40% less</b>.',
+ kept:'Your serif, your cream cards, the selected-plan border and the olive button. No countdown and no made-up discount: every number is a published price.',
+ out:'ARPU +10–15%'},
+after:{n:3,t:'Ask for notifications after they start',
+ hyp:'Try asking here, right after purchase, with your own “On day 5, we’ll check in” as the reason, <b>because today the prompt is the second screen, before anyone has a trial to be reminded about</b>.',
+ kept:'Your Trial Reminder card, “Don’t let tomorrow start without God”, your line about one verse each morning, and your Skip or Allow card. Nothing new, just later.',
+ out:'CR +10–15%'}
+};
+
+function outBlock(lab,val){
+  return '<div class="pn-out"><div class="lab">'+lab+'</div><div class="v">'+val+'</div></div>';
+}
+function paintPanel(){
+  var d=PANEL[cur]; if(!d) return;
+  var h='<div class="pn-n">Idea '+d.n+' of 5</div><h3 class="pn-t">'+d.t+'</h3>'
+       + '<p class="pn-hyp">'+d.hyp+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out);
+  if(d.hyp2){
+    h += '<div class="pn-sep"></div>'
+       + '<div class="pn-n">Idea '+d.n2+' of 5</div>'
+       + '<p class="pn-hyp" style="margin-top:12px">'+d.hyp2+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out2);
+  }
+  h += '<div class="pn-kept"><b>Your design, unchanged.</b> '+d.kept+'</div>';
+  if(S.lang!=='en') h += '<div class="pn-kept"><b>Language.</b> Screens are shown in '+(S.lang==='es'?'Spanish':'Portuguese')+', two of the languages your app ships in besides English. Translated by us; store prices stay as published in US dollars, and review quotes stay word for word in English.</div>';
+  h += '<div class="pn-foot">Ranges are Adapty’s expected effect from tests across 30,000+ subscription apps — not measured lift for Bible Chat. '
+     + 'Prices, ratings, quotes and feature lines come from your own published material.</div>';
+  document.getElementById('panel').innerHTML = h;
+}
+
+/* ---- views, jumps from the overview ---- */
+function showView(v){
+  if(v!=='proto') stopDemo();
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+document.querySelectorAll('.idea[data-jump]').forEach(function(b){
+  b.addEventListener('click',function(){ showView('proto'); jump(b.dataset.jump); });
+});
+document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); startDemo(); }); });
+
+applyStatic();
+scr.brought.classList.add('is-active');
+syncScreen(); chrome(); paintChips(); paintPanel();
+if(/[?&]open=proto/.test(location.search)) showView('proto');
+</script>
+</body>
+</html>
